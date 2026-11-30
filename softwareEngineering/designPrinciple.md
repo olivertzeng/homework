@@ -19,16 +19,20 @@ So it's just LSP but for interfaces
 
 DIP: Dependency Inversion Principle
 # ❌
+```py
 install_packages() {
     apt install git
     apt install vim
 }
+```
 
+```py
 # ✅
 install_packages() {
     $PKG_MANAGER install git     # ← 依賴一個「抽象」
     $PKG_MANAGER install vim
 }
+```
 
 ---
 
@@ -41,6 +45,7 @@ Composition = A lot of components to be *used*
 Inheritance = Forced to lock into a relationship
 # 能力是「零件」，自由裝卸
 
+```py
 class CanFly:
     def fly(self): ...
 
@@ -55,6 +60,7 @@ class Penguin:
 
 class FlyingFish:
     abilities = [CanFly(), CanSwim()]
+```
 
 Least Knowledge Principle
 Docker volume
